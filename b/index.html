@@ -321,8 +321,5 @@ const menu=$('.menu');document.addEventListener('click',e=>{if(menu.open&&(!menu
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
 }
 </script>
-<!-- design switch: delete this block once a version is chosen. Add ?solo to the address to hide it. -->
-<div id="ab" role="navigation" aria-label="Compare designs"><style>#ab{position:fixed;right:5px;top:50%;translate:0 -50%;z-index:30;display:flex;flex-direction:column;gap:2px;padding:2px;border-radius:99px;background:#fff;box-shadow:0 4px 20px #0006;font:600 15px system-ui,sans-serif}#ab a{display:grid;place-items:center;width:44px;height:44px;border-radius:99px;color:#16202e;text-decoration:none}#ab [aria-current]{background:#16202e;color:#fff}@media(max-width:900px){#ab{right:auto;left:16px;top:auto;bottom:16px;translate:none;flex-direction:row}}@media(max-width:900px){.hours{bottom:74px}}</style><a href="../">A</a><a href="./" aria-current="page">B</a></div>
-<script>if(location.search==='?solo')document.getElementById('ab').remove()</script>
 </body>
 </html>

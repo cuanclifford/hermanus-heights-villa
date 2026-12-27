@@ -49,7 +49,7 @@ h1{font-size:clamp(46px,8.4vw,112px);line-height:.98;max-width:10.5em}
 .facts{background:var(--sea);display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:22px}
 .facts div{font-size:15px;line-height:1.35;color:#cfe0ec}
 .facts b{display:block;font:30px/1.15 Gloock,Georgia,serif;color:#fff}
-.gap{flex:1;min-height:clamp(180px,28vh,300px)}
+.gap{flex:1;min-height:24px}
 
 .pick{background:var(--sea);color:#fff;padding-bottom:0}
 .pick .lead{color:#cfe0ec}
@@ -58,7 +58,7 @@ h1{font-size:clamp(46px,8.4vw,112px);line-height:.98;max-width:10.5em}
 .stage polygon{fill:#fff0;stroke:#fff0;stroke-width:2.5;stroke-linejoin:round;cursor:pointer;transition:fill .25s,stroke .25s}
 .stage polygon:hover{stroke:#fff}
 .stage polygon.on{fill:#cf2f5b59;stroke:#fff}
-form{position:absolute;right:max(16px,5vw,50% - 620px);top:50%;translate:0 -50%;width:350px;background:#fff;color:var(--ink);padding:26px;border-radius:6px;box-shadow:0 24px 60px #072a4566}
+.card{position:absolute;right:max(16px,5vw,50% - 620px);top:50%;translate:0 -50%;width:350px;background:#fff;color:var(--ink);padding:26px;border-radius:6px;box-shadow:0 24px 60px #072a4566}
 fieldset{border:0;padding:0;margin:0 0 18px}
 legend,label.d{font-size:15px;font-weight:600;padding:0;margin-bottom:6px;display:block}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #8a9ba7;border-radius:4px;overflow:hidden}
@@ -72,8 +72,18 @@ input[type=date]{width:100%;height:48px;border:1px solid #8a9ba7;border-radius:4
 .sum{margin:18px 0;border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--soft)}
 .sum strong{display:block;font:42px/1.1 Gloock,Georgia,serif;color:var(--ink)}
 .sum em{font-style:normal;color:var(--protea);font-weight:600;display:block}
-form .btn{width:100%}
-form small{display:block;font-size:13px;line-height:1.45;color:var(--soft);margin-top:12px}
+.card .btn{width:100%}
+.ch{display:block;text-align:center;padding-top:14px;font-size:15px}
+.book{padding-bottom:32px}
+#calc{background:#fff;color:var(--ink);border-radius:6px;padding:20px 24px 14px;display:grid;grid-template-columns:270px 310px minmax(0,1fr) auto;gap:0 24px;align-items:end;box-shadow:0 20px 50px #072a4566}
+#calc fieldset{margin:0}
+#calc .sum{margin:0;border:0;padding:0;line-height:1.3}
+#calc .sum strong{font-size:34px}
+#calc small{grid-column:1/-1;font-size:13px;color:var(--soft);margin-top:10px}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid #ffffffa6;border-radius:4px;font-weight:600}
+.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:52px;z-index:5;background:#fff;color:var(--ink);border-radius:6px;padding:8px;width:200px;display:grid;box-shadow:0 20px 50px #072a4566}
 
 .floor-h{display:grid;grid-template-columns:1.1fr 1fr;gap:24px 64px;align-items:end}
 .floor-h .lead{margin:0}
@@ -131,15 +141,24 @@ dialog img{height:100%;object-fit:contain;min-height:0}
 .ctl button{min-width:48px;height:48px;padding:0 14px;border:1px solid #ffffff80;border-radius:4px;background:#0000;color:#fff;font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}
 
 @media(max-width:960px){
- nav a:not(.logo){display:none}.facts{grid-template-columns:1fr 1fr}
+ nav>a:not(.logo){display:none}.menu{display:block}.menu div a{padding:11px 12px}
+ #calc{grid-template-columns:1fr 1fr;gap:14px 20px}.facts{grid-template-columns:1fr 1fr}
  .stage svg{aspect-ratio:auto;height:clamp(290px,58vw,480px)}
- form{position:static;translate:none;width:auto;border-radius:0;box-shadow:none;padding:26px max(16px,5vw)}
+ .card{position:static;translate:none;width:auto;border-radius:0;box-shadow:none;padding:26px max(16px,5vw)}
  .pick .stage{margin-top:32px}
  .floor-h,.end{grid-template-columns:1fr}
  .spec{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
  body{padding-bottom:72px;font-size:16px}
+ .logo{font-size:19px;gap:8px}nav{padding-block:14px}
+ .hero-t{padding-top:14px}h1{font-size:40px}.hero-t p{margin:12px 0 0}
+ #calc{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:16px}
+ #calc fieldset,#calc .dates{grid-column:1/-1}
+ #calc legend,#calc label.d{margin-bottom:4px}
+ #calc .sum strong{font-size:30px}#calc .btn{padding:0 18px}
+ #calc small{margin-top:0;line-height:1.35}
+ .book{padding-bottom:16px}
  .sky{min-height:calc(100svh - 72px)}h1{text-wrap:wrap}
  .facts{grid-template-columns:1fr 1fr}
  .facts b{font-size:26px}
@@ -161,13 +180,27 @@ dialog img{height:100%;object-fit:contain;min-height:0}
   <nav class="wrap" aria-label="Main">
     <a class="logo" href="#top"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M16 27c1-6 1-8 0-13C10 14 5 11 2 3c6 0 11 2 14 7 3-5 8-7 14-7-3 8-7 11-12 11 1 5 1 8 2 13z"/></svg>Hermanus Heights Villa</a>
     <a href="#upper">Upper level</a><a href="#lower">Lower level</a><a href="#rates">Rates</a><a href="#hermanus">Hermanus</a><a href="#contact">Contact</a>
+    <details class="menu"><summary>Menu</summary><div><a href="#upper">Upper level</a><a href="#lower">Lower level</a><a href="#rates">Rates</a><a href="#hermanus">Hermanus</a><a href="#contact">Contact</a></div></details>
   </nav>
   <div class="wrap hero-t" id="top">
     <h1>Walker Bay, from your balcony</h1>
     <p>A self-catering house at the foot of Raed na Gael mountain in Hermanus. Take one floor, or all of it.</p>
-    <a class="btn" href="#stay">Choose your floor and dates</a>
   </div>
-  <div class="gap"></div></div>
+  <div class="gap"></div>
+  <div class="wrap book"><form id="calc">
+    <fieldset><legend>Your floor</legend><div class="seg">
+      <label><input type="radio" name="f" value="upper">Upper</label>
+      <label><input type="radio" name="f" value="lower">Lower</label>
+      <label><input type="radio" name="f" value="whole" checked>Both</label>
+    </div></fieldset>
+    <div class="dates">
+      <div><label class="d" for="in">Arrive</label><input type="date" id="in"></div>
+      <div><label class="d" for="out">Leave</label><input type="date" id="out"></div>
+    </div>
+    <div class="sum" aria-live="polite"></div>
+    <a class="btn bk" href="https://www.nightsbridge.co.za/bridge/book?bbid=19638">Check availability</a>
+    <small>Price is an estimate from our published rates. NightsBridge confirms the final price and availability.</small>
+  </form></div></div>
   <div class="facts wrap">
     <div><b>Up to 10</b>guests in the whole house</div>
     <div><b>5 bedrooms</b>and 4 bathrooms</div>
@@ -178,7 +211,7 @@ dialog img{height:100%;object-fit:contain;min-height:0}
 <main>
 <section class="pick band" id="stay">
   <div class="wrap">
-    <h2>Pick your floor</h2>
+    <h2>One floor or two?</h2>
     <p class="lead">Tap the house. Each level is private, with its own entrance, kitchen and braai.</p>
   </div>
   <div class="stage">
@@ -187,20 +220,16 @@ dialog img{height:100%;object-fit:contain;min-height:0}
       <polygon data-f="upper" points="0,24 14,4 168,50 647,240 620,252 620,333 497,318 168,265 0,238"/>
       <polygon data-f="lower" points="0,238 168,265 497,318 620,333 624,404 645,408 645,440 590,437 505,400 412,410 320,412 168,388 100,368 0,358"/>
     </svg>
-    <form id="calc">
+    <div class="card">
       <fieldset><legend>Your floor</legend><div class="seg">
-        <label><input type="radio" name="f" value="upper" checked>Upper</label>
-        <label><input type="radio" name="f" value="lower">Lower</label>
-        <label><input type="radio" name="f" value="whole">Both</label>
+        <label><input type="radio" name="f2" value="upper">Upper</label>
+        <label><input type="radio" name="f2" value="lower">Lower</label>
+        <label><input type="radio" name="f2" value="whole" checked>Both</label>
       </div></fieldset>
-      <div class="dates">
-        <div><label class="d" for="in">Arrive</label><input type="date" id="in"></div>
-        <div><label class="d" for="out">Leave</label><input type="date" id="out"></div>
-      </div>
-      <div class="sum" aria-live="polite" id="sum"><strong>From R1 100</strong>a night</div>
-      <a class="btn" href="https://www.nightsbridge.co.za/bridge/book?bbid=19638">Check availability</a>
-      <small>An estimate from our published rates. You choose your dates again and confirm on NightsBridge, our booking page.</small>
-    </form>
+      <div class="sum"></div>
+      <a class="btn bk" href="https://www.nightsbridge.co.za/bridge/book?bbid=19638">Check availability</a>
+      <a class="ch" href="#top">Change dates</a>
+    </div>
   </div>
 </section>
 
@@ -288,12 +317,12 @@ dialog img{height:100%;object-fit:contain;min-height:0}
       <dt>Find us</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=37+Raed-Na-Gael+St%2C+Hermanus%2C+7200">37 Raed Na Gael Street, Hermanus Heights, Hermanus</a></dd>
       <dt>Follow</dt><dd><a href="https://www.facebook.com/heightsvilla/">Facebook</a></dd>
     </dl>
-    <a class="btn" href="https://www.nightsbridge.co.za/bridge/book?bbid=19638">Check availability</a>
+    <a class="btn bk" href="https://www.nightsbridge.co.za/bridge/book?bbid=19638">Check availability</a>
   </div>
 </section>
 </main>
 <footer class="wrap"><span class="logo">Hermanus Heights Villa</span><span>Afristay Best Value Hermanus Destination 2020</span></footer>
-<div class="dock"><a class="btn" href="#stay">Dates and prices</a><a class="btn" href="tel:+27837426634">Call</a></div>
+<div class="dock"><a class="btn bk" href="https://www.nightsbridge.co.za/bridge/book?bbid=19638">Check availability</a><a class="btn" href="tel:+27837426634">Call</a></div>
 <dialog id="box" aria-label="Photo viewer"><img alt=""><div class="ctl"><button data-d="-1" aria-label="Previous photo">&larr;</button><p></p><button data-d="1" aria-label="Next photo">&rarr;</button><button data-d="0">Close</button></div></dialog>
 <script>
 {
@@ -307,19 +336,30 @@ const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const rand=n=>'R'+String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
 const quote=(f,a,b)=>{let n=0,full=0,off=0;for(let d=a;d<b;d=plus(d,1)){const m=d.getMonth()+1,r=RATES[f][m>=5&&m<=8?'low':'high'];n++;full+=r;if(m>=6&&m<=8&&!(m===8&&d.getDate()===31))off+=r*DISCOUNT}return{n,full,off}};
+const BOOK='https://www.nightsbridge.co.za/bridge/book?bbid=19638';
+const nice=s=>day(s).toLocaleDateString('en-ZA',{day:'numeric',month:'short'});
 const show=()=>{
   const f=form.elements.f.value;
+  $$('[name=f2]').forEach(r=>r.checked=r.value===f);
   $$('.stage polygon').forEach(p=>p.classList.toggle('on',f==='whole'||p.dataset.f===f));
-  const s=$('#sum');
-  if(!inp.value||!out.value){s.innerHTML=`<strong>From ${rand(RATES[f].low)}</strong>a night, sleeps ${RATES[f].sleeps}`;return}
-  const q=quote(f,day(inp.value),day(out.value));
-  s.innerHTML=`<strong>${rand(q.full-q.off)}</strong>${q.n} night${q.n>1?'s':''}, sleeps ${RATES[f].sleeps}${q.off?`<em>Includes ${rand(q.off)} off for booking direct</em>`:''}`;
+  const ok=inp.value&&out.value,n=RATES[f].sleeps;
+  // carry the chosen dates to NightsBridge
+  $$('.bk').forEach(a=>a.href=BOOK+(ok?`&startdate=${inp.value}&enddate=${out.value}`:''));
+  const q=ok&&quote(f,day(inp.value),day(out.value));
+  $$('.sum').forEach(s=>{
+    if(!ok){s.innerHTML=`<strong>From ${rand(RATES[f].low)}</strong>a night, sleeps ${n}`;return}
+    const when=s.closest('form')?'':`, ${nice(inp.value)} to ${nice(out.value)}`;
+    s.innerHTML=`<strong>${rand(q.full-q.off)}</strong>${q.n} night${q.n>1?'s':''}${when}, sleeps ${n}${q.off?`<em>${rand(q.off)} off for booking direct</em>`:''}`;
+  });
 };
 const today=new Date();inp.min=iso(today);
 inp.value=iso(plus(today,30));out.value=iso(plus(today,33));
 const fix=()=>{if(inp.value){const m=iso(plus(day(inp.value),1));out.min=m;if(out.value&&out.value<m)out.value=m}show()};
 form.addEventListener('change',fix);form.addEventListener('submit',e=>e.preventDefault());
 $$('.stage polygon').forEach(p=>p.addEventListener('click',()=>{form.elements.f.value=p.dataset.f;show()}));
+$$('[name=f2]').forEach(r=>r.addEventListener('change',()=>{form.elements.f.value=r.value;show()}));
+const menu=$('.menu');
+document.addEventListener('click',e=>{if(menu.open&&(!menu.contains(e.target)||e.target.closest('.menu a')))menu.open=false});
 fix();
 const box=$('#box'),pics=$$('.shots img');let at=0;
 const go=i=>{at=(i+pics.length)%pics.length;box.querySelector('img').src=pics[at].src;box.querySelector('img').alt=pics[at].alt;box.querySelector('p').textContent=pics[at].alt};
@@ -328,8 +368,5 @@ box.addEventListener('click',e=>{const d=e.target.dataset.d;if(d==='0'||e.target
 box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(at-1);if(e.key==='ArrowRight')go(at+1)});
 }
 </script>
-<!-- design switch: delete this block once a version is chosen. Add ?solo to the address to hide it. -->
-<div id="ab" role="navigation" aria-label="Compare designs"><style>#ab{position:fixed;right:5px;top:50%;translate:0 -50%;z-index:30;display:flex;flex-direction:column;gap:2px;padding:2px;border-radius:99px;background:#fff;box-shadow:0 4px 20px #0006;font:600 15px system-ui,sans-serif}#ab a{display:grid;place-items:center;width:44px;height:44px;border-radius:99px;color:#16202e;text-decoration:none}#ab [aria-current]{background:#16202e;color:#fff}@media(max-width:900px){#ab{right:auto;left:16px;top:auto;bottom:16px;translate:none;flex-direction:row}}@media(max-width:640px){#ab{bottom:82px}}</style><a href="./" aria-current="page">A</a><a href="b/">B</a></div>
-<script>if(location.search==='?solo')document.getElementById('ab').remove()</script>
 </body>
 </html>
