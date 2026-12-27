@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hermanus Heights Villa</title>
+<meta name="description" content="Self-catering villa in Hermanus with views over Walker Bay. Book one floor or the whole house, up to 10 guests. Step-free upper level. From R1 100 a night.">
+<link rel="canonical" href="https://hermanusheightsvilla.co.za/">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Hermanus Heights Villa">
+<meta property="og:description" content="Wake up above Walker Bay. Book one floor or the whole house.">
+<meta property="og:image" content="https://cuanclifford.github.io/hermanus-heights-villa/photos/share.jpg">
+<meta name="theme-color" content="#55618f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1428'/%3E%3Cpath d='M16 27c1-6 1-8 0-12C11 15 7 12 5 6c5 0 9 2 11 6 2-4 6-6 11-6-2 6-6 9-9 9 1 4 1 7 2 12z' fill='%23ffc877'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="photos/bay-dawn.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--night:#0a1428;--lamp:#ffc877;--ink:#16202e;--soft:#526072;--dawn:#fbe3d6;--dusk:#b93a4c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+#upper,#lower{scroll-margin-top:96px}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(50px,10vw,148px);max-width:8em}
+h2{font-size:clamp(40px,6.6vw,96px)}
+h3{font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+p{text-wrap:pretty}
+img{display:block;width:100%;object-fit:cover}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.light :focus-visible{outline-color:var(--dusk)}
+.wrap{padding-inline:max(18px,4vw)}
+.band{padding-block:clamp(80px,11vw,170px)}
+.lead{font-size:clamp(18px,1.7vw,23px);line-height:1.45;max-width:34em}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--lamp);color:#231503;font-weight:600;text-decoration:none;transition:background .2s}
+.go:hover{background:#ffdba6}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:8px;padding:14px max(18px,4vw);pointer-events:none}
+nav>*{pointer-events:auto}
+.logo,.menu summary{display:flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:#0a1428d9;color:#fff;font-weight:600;text-decoration:none;font-size:16px}
+.logo{margin-right:auto;gap:10px}.logo svg{width:24px;fill:var(--lamp)}
+nav .go{min-height:46px;padding:0 22px;font-size:16px}
+.menu{position:relative}.menu summary{list-style:none;cursor:pointer}.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:54px;background:var(--night);color:#fff;border-radius:18px;padding:10px;width:210px;display:grid}
+.menu div a{padding:11px 14px;text-decoration:none;border-radius:10px}.menu div a:hover{background:#ffffff1f}
+
+/* one day over the bay */
+.day{height:420vh;position:relative;color:#fff;background:var(--night)}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.view img{position:absolute;inset:0;height:100%;object-position:50% 100%;opacity:0;will-change:opacity}
+.view img:first-child{opacity:1}
+.view::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a142880,#0a142800 62%)}
+.t{position:absolute;z-index:2;inset:auto 0 auto;top:17%;opacity:0;visibility:hidden;will-change:opacity,transform}
+.t:first-of-type{opacity:1;visibility:visible}
+.t p{margin:26px 0 0}.t h2{max-width:9em}
+.hours{position:absolute;z-index:3;bottom:26px;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hours button{background:none;border:0;padding:14px 0 6px;text-align:left;font-size:16px;font-weight:500;position:relative;opacity:.75}
+.hours button::before,.hours button::after{content:"";position:absolute;left:0;top:4px;height:3px;border-radius:3px;width:100%;background:#ffffff59}
+.hours button::after{background:var(--lamp);transform-origin:0;transform:scaleX(var(--p,0))}
+.hours .on{opacity:1}
+
+/* the house at night */
+.home{background:var(--night);color:#fff;position:relative}
+.home-h{padding-block:clamp(70px,9vw,130px) 40px;display:grid;grid-template-columns:1.5fr 1fr;gap:24px 60px;align-items:end}
+.home-h .lead{color:#c3cee0}
+.scene{position:relative}
+.scene figure{margin:0;position:relative;aspect-ratio:1900/1058;overflow:hidden}
+.scene figure img{position:absolute;inset:0;height:100%}
+.lit{opacity:0;transition:opacity .9s cubic-bezier(.3,0,.2,1)}
+.lit.on{opacity:1}
+.hot{position:absolute;inset:0;width:100%;height:100%}
+.hot polygon{fill:#0000;cursor:pointer}
+.key{position:absolute;right:max(18px,4vw);bottom:7%;width:380px;background:#0a1428;border:1px solid #ffffff2e;border-radius:26px;padding:26px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw label{position:relative;border:1px solid #ffffff4d;border-radius:16px;padding:12px 14px;cursor:pointer;line-height:1.25;font-weight:600;transition:background .4s,color .4s}
+.sw small{display:block;font-size:14px;font-weight:400}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.sw label:has(:checked){background:var(--lamp);color:#231503;border-color:var(--lamp)}
+.sw label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.when{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.when label{font-size:15px;color:#c3cee0}
+.when input{display:block;width:100%;height:48px;margin-top:4px;border:1px solid #ffffff4d;border-radius:12px;background:#17233c;color:#fff;color-scheme:dark;font:16px "Familjen Grotesk",system-ui,sans-serif;padding:0 10px}
+.cost{min-height:92px}
+.cost b{display:block;font-size:50px;line-height:1.05;letter-spacing:-.04em;font-weight:500}
+.cost span{color:#c3cee0;font-size:16px}.cost em{display:block;font-style:normal;color:var(--lamp);font-size:16px}
+.key .go{width:100%;margin-top:14px}
+.key .ask{display:block;text-align:center;padding:13px 0 0;font-size:16px}
+.key p{font-size:14px;line-height:1.4;color:#a9b7cd;margin-top:12px}
+
+/* rooms */
+.rooms{background:#fff}
+.r-h{display:grid;grid-template-columns:1.5fr 1fr;gap:24px 60px;align-items:end}
+.r-h .lead,.lead.s{color:var(--soft)}
+.film{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(18px,4vw);padding:44px max(18px,4vw) 20px;scrollbar-width:none}
+.film::-webkit-scrollbar{display:none}
+.film figure{margin:0;flex:none;scroll-snap-align:start;width:min(82vw,820px)}
+.film figure.n{width:min(70vw,540px)}
+.film img{height:min(66vh,560px);border-radius:20px}
+.film figcaption{padding-top:12px;line-height:1.35;color:var(--soft)}.film figcaption b{color:var(--ink);font-weight:600}
+.arr{display:flex;gap:10px;align-items:center}
+.arr button{width:54px;height:54px;border-radius:50%;border:1px solid #16202e66;background:none;font-size:20px}
+.arr button:hover{background:var(--ink);color:#fff}
+.arr p{margin-left:14px;color:var(--soft);line-height:1.35}
+.next{margin-top:clamp(90px,11vw,160px)}
+.free{background:var(--dawn);display:grid;grid-template-columns:1.3fr 1fr;gap:30px 70px;align-items:end}
+
+/* whale months */
+.sea{background:linear-gradient(#dcebf2 0 0) 0 0/100% 62% no-repeat #0f4c6b;position:relative;overflow:hidden;color:var(--ink)}
+.sea .top{position:relative;z-index:2}
+.tailbox{height:clamp(230px,32vw,430px);position:relative;overflow:hidden;margin-top:10px}
+.tailbox svg{position:absolute;left:50%;bottom:-6px;width:clamp(250px,37vw,520px);translate:-50% 0;transform:translateY(104%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.up .tailbox svg{transform:none}
+.water{background:#0f4c6b;color:#fff;position:relative;z-index:2;padding-block:26px clamp(70px,8vw,120px)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.months button{height:54px;border:0;border-radius:12px;background:#ffffff1c;font-weight:500;font-size:16px;padding:0}
+.months button.w{box-shadow:inset 0 -4px #8fd0e6}
+.months button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.say{display:grid;grid-template-columns:1.25fr repeat(3,1fr);gap:24px 30px;margin-top:44px;align-items:start}
+.say h3{font-size:clamp(24px,2.5vw,34px);font-weight:500;letter-spacing:-.02em}
+.say div b{display:block;font-size:clamp(34px,4.2vw,60px);font-weight:500;letter-spacing:-.04em;line-height:1.05}
+.say div{color:#cfe4ec;font-size:16px}.say div b{color:#fff}.say s{opacity:.75}
+.sea-n{margin-top:34px;color:#cfe4ec;font-size:16px}
+
+.town{display:grid;grid-template-columns:1fr 1fr;background:#fff}
+.town>img{height:100%;min-height:420px}
+.town>div{padding:clamp(56px,7vw,120px) max(18px,5vw)}
+.town dl{margin-top:36px}.town dl div{border-top:1px solid #16202e33;padding:20px 0}
+.town dt{font-weight:600;font-size:22px}.town dd{color:var(--soft)}
+
+.bye{position:relative;color:#fff;isolation:isolate;background:#2a2350}
+.bye>img{position:absolute;inset:0;height:100%;z-index:-1;object-position:50% 100%}
+.bye{min-height:min(100vh,920px);padding-bottom:0;display:flex;flex-direction:column}
+.bye ul{list-style:none;margin:40px 0 0;padding:0;font-size:clamp(20px,2.2vw,30px);line-height:1.6;overflow-wrap:anywhere}
+.bye footer{margin-top:auto;padding-block:20px 88px;font-size:14px;color:#f3e2e6;text-shadow:0 1px 6px #000}
+
+@media(max-width:900px){
+ .home-h,.r-h,.free,.town{grid-template-columns:1fr}
+ .key{position:static;width:auto;border-radius:0;border-width:1px 0 0;padding:26px 18px 34px}
+ .scene figure{aspect-ratio:auto;height:clamp(300px,66vw,560px)}
+ .scene figure>*{width:auto!important;height:100%!important;aspect-ratio:1900/1058;right:auto!important;max-width:none}
+ .say{grid-template-columns:repeat(3,1fr)}.say h3{grid-column:1/-1}
+}
+@media(max-width:600px){
+ body{font-size:17px}
+ .logo span{display:none}.logo{padding:0 14px}
+ .months{grid-template-columns:repeat(6,1fr)}
+ .say{gap:22px 12px}.say div{font-size:14px}.say div b{font-size:27px}
+ .film img{height:min(56vh,420px)}
+ .t{top:15%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="logo" href="#top" aria-label="Hermanus Heights Villa, back to top"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M16 27c1-6 1-8 0-13C10 14 5 11 2 3c6 0 11 2 14 7 3-5 8-7 14-7-3 8-7 11-12 11 1 5 1 8 2 13z"/></svg><span>Hermanus Heights Villa</span></a>
+  <details class="menu"><summary>Menu</summary><div><a href="#upper">Upper level</a><a href="#lower">Lower level</a><a href="#whales">Whales and rates</a><a href="#hermanus">Hermanus</a><a href="#contact">Contact</a></div></details>
+  <a class="go" href="#stay">Book</a>
+</nav>
+<main>
+<section class="day" id="top" aria-label="A day over Walker Bay">
+  <div class="view">
+    <img src="photos/bay-dawn.webp" alt="The villa's view over the rooftops to Walker Bay" fetchpriority="high"><img src="photos/bay-day.webp" alt=""><img src="photos/bay-dusk.webp" alt=""><img src="photos/bay-night.webp" alt="">
+    <div class="t wrap"><h1>Wake up above Walker Bay</h1><p class="lead">A self-catering house at the foot of Raed na Gael mountain, Hermanus. One floor or all of it, for up to 10.</p></div>
+    <div class="t wrap"><h2>Keep an eye on the water</h2><p class="lead">Whales are often spotted from the house, from early June to early December.</p></div>
+    <div class="t wrap"><h2>Light the braai</h2><p class="lead">There is one on each floor: indoors upstairs, and built in on the balcony downstairs.</p></div>
+    <div class="t wrap"><h2>Then come home</h2><p class="lead">Number 37, in a quiet neighbourhood above town.</p></div>
+    <div class="hours wrap"><button type="button">Dawn</button><button type="button">Day</button><button type="button">Dusk</button><button type="button">Night</button></div>
+  </div>
+</section>
+
+<section class="home" id="stay">
+  <div class="home-h wrap"><h2>Which lights are yours?</h2><p class="lead">Switch on a floor, or both. Your price follows.</p></div>
+  <div class="scene">
+    <figure>
+      <img src="photos/house-night.webp" alt="The villa after dark">
+      <img class="lit on" data-l="upper" src="photos/lit-upper.webp" alt=""><img class="lit" data-l="lower" src="photos/lit-lower.webp" alt="">
+      <svg class="hot" viewBox="0 0 904 503.7" aria-hidden="true"><polygon data-f="upper" points="0,24 14,4 168,50 647,240 620,252 620,333 497,318 168,265 0,238"/><polygon data-f="lower" points="0,238 168,265 497,318 620,333 645,440 412,410 168,388 0,358"/></svg>
+    </figure>
+    <form class="key" id="key">
+      <div class="sw" role="group" aria-label="Floors">
+        <label><input type="checkbox" id="upper-on" value="upper" checked>Upper level<small>Sleeps 4</small></label>
+        <label><input type="checkbox" id="lower-on" value="lower">Lower level<small>Sleeps 6</small></label>
+      </div>
+      <div class="when"><label for="in">Arrive<input type="date" id="in"></label><label for="out">Leave<input type="date" id="out"></label></div>
+      <div class="cost" id="cost" aria-live="polite"><b>From R1 100</b><span>a night</span></div>
+      <a class="go" href="https://www.nightsbridge.co.za/bridge/book?bbid=19638">Check availability</a>
+      <a class="ask" id="ask" href="mailto:berghof@netactive.co.za">Email Gill about these dates</a>
+      <p>An estimate from our published rates. Enter your dates again on NightsBridge to confirm.</p>
+    </form>
+  </div>
+</section>
+
+<div class="light">
+<section class="rooms band">
+  <div id="upper">
+    <div class="r-h wrap"><h2>Upstairs, it is all view</h2><p class="lead">The living room and both bedrooms look out over Walker Bay. There are two bathrooms.</p></div>
+    <div class="film" tabindex="0" aria-label="Upper level photos" id="f1">
+      <figure><img loading="lazy" src="../photos/upper-lounge.webp" alt="Lounge with wide windows over Walker Bay"><figcaption><b>Living room.</b> DStv and free wifi, if you ever turn around.</figcaption></figure>
+      <figure class="n"><img loading="lazy" src="../photos/upper-main-bedroom.webp" alt="Bedroom with a large bed and sea view"><figcaption><b>Main bedroom.</b> King-size bed.</figcaption></figure>
+      <figure class="n"><img loading="lazy" src="../photos/upper-second-bedroom.webp" alt="Bedroom with two beds and sea view"><figcaption><b>Second bedroom.</b> Two three-quarter beds.</figcaption></figure>
+      <figure><img loading="lazy" src="../photos/upper-braai.webp" alt="Round dining table near an indoor braai"><figcaption><b>Braai room.</b> Indoors, so the wind can do what it likes.</figcaption></figure>
+      <figure class="n"><img loading="lazy" src="../photos/upper-kitchen.webp" alt="Kitchen with oven, microwave and sink"><figcaption><b>Kitchen.</b> Dishwasher, washing machine, tumble drier, oven, microwave and fridge-freezer.</figcaption></figure>
+    </div>
+    <div class="arr wrap"><button type="button" data-s="f1" data-d="-1" aria-label="Previous upper level photo">&larr;</button><button type="button" data-s="f1" data-d="1" aria-label="Next upper level photo">&rarr;</button><p>Both bathrooms have a shower, basin and toilet.</p></div>
+  </div>
+  <div class="next" id="lower">
+    <div class="r-h wrap"><h2>Downstairs, the garden is yours</h2><p class="lead">Three bedrooms, two bathrooms, and exclusive use of the garden. It has its own entrance and ample parking.</p></div>
+    <div class="film" tabindex="0" aria-label="Lower level photos" id="f2">
+      <figure><img loading="lazy" src="../photos/garden-mountain.webp" alt="Garden with a palm tree and the mountain behind"><figcaption><b>Garden.</b> The mountain starts behind the hedge.</figcaption></figure>
+      <figure class="n"><img loading="lazy" src="../photos/lower-deck.webp" alt="Two chairs on the balcony"><figcaption><b>Balcony.</b> With a built-in braai.</figcaption></figure>
+      <figure class="n"><img loading="lazy" src="../photos/lower-main-bedroom.webp" alt="Bedroom with a double bed and sea view"><figcaption><b>Main bedroom.</b> Double bed.</figcaption></figure>
+      <figure><img loading="lazy" src="../photos/lower-library-twin.webp" alt="Bedroom with two single beds and full bookshelves"><figcaption><b>Library bedroom.</b> Two single beds and a wall of books.</figcaption></figure>
+      <figure class="n"><img loading="lazy" src="../photos/lower-twin.webp" alt="Bedroom with two single beds and sea view"><figcaption><b>Third bedroom.</b> Two single beds.</figcaption></figure>
+      <figure><img loading="lazy" src="../photos/lower-lounge.webp" alt="Lounge with four protea prints"><figcaption><b>Lounge.</b> Next to a kitchenette with gas hob and oven, microwave, fridge-freezer and dishwasher.</figcaption></figure>
+    </div>
+    <div class="arr wrap"><button type="button" data-s="f2" data-d="-1" aria-label="Previous lower level photo">&larr;</button><button type="button" data-s="f2" data-d="1" aria-label="Next lower level photo">&rarr;</button><p>One bathroom has a bath, the other a shower.</p></div>
+  </div>
+</section>
+
+<section class="free band wrap">
+  <h2>No steps on the upper level</h2>
+  <div><p class="lead">Wheelchairs have ample space throughout. One bathroom has a roll-in shower with no threshold, and support bars.</p>
+  <p class="lead" style="margin-top:18px">When the power goes out, an inverter and wifi battery take over on both levels. Linen, towels and a safe are here too.</p></div>
+</section>
+
+<section class="sea" id="whales">
+  <div class="top wrap" style="padding-top:clamp(80px,10vw,150px)"><h2>When do you want to come?</h2></div>
+  <div class="tailbox" aria-hidden="true"><svg viewBox="0 0 520 380"><path fill="#17303f" d="M260 118C236 62 160 26 22 34c-8 1-10 8-3 12 42 22 62 62 104 88 40 24 82 28 104 48 12 60-2 130-34 198h134c-32-68-46-138-34-198 22-20 64-24 104-48 42-26 62-66 104-88 7-4 5-11-3-12C360 26 284 62 260 118z"/><path fill="#2b4d60" d="M260 118C236 62 160 26 22 34c90 4 170 34 214 98 8 14 14 30 18 48l6 200h0V118z" opacity=".75"/></svg></div>
+  <div class="water"><div class="wrap">
+    <div class="months" id="months" role="group" aria-label="Choose a month"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <p class="sea-n">Prices are per night. The 15% discount is for direct bookings from 1 June to 30 August.</p>
+  </div></div>
+</section>
+
+<section class="town" id="hermanus">
+  <img loading="lazy" src="../photos/onrus-sunrise.webp" alt="Sunrise over the rocks at Onrus River">
+  <div><h2>Out the door</h2>
+    <dl>
+      <div><dt>Walk</dt><dd>Cliff paths and lookout points, where you can watch whales from land.</dd></div>
+      <div><dt>Eat, drink, browse</dt><dd>Restaurants, wine farms, shops and local markets.</dd></div>
+      <div><dt>Get wet</dt><dd>Beaches, kayaking, sailing and shark cage diving.</dd></div>
+      <div><dt>Go up</dt><dd>Hiking, mountain biking, paragliding, and the eleven slides of the <a href="https://www.canopytour.co.za/locations/cape/">Cape Canopy Tour</a>.</dd></div>
+    </dl></div>
+</section>
+</div>
+
+<section class="bye wrap" id="contact">
+  <img loading="lazy" src="photos/bay-dusk.webp" alt="">
+  <div style="padding-top:clamp(100px,12vw,170px)"><h2>Talk to Gill</h2>
+  <ul><li><a href="tel:+27837426634">083 742 6634</a></li><li><a href="mailto:berghof@netactive.co.za">berghof@netactive.co.za</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=37+Raed-Na-Gael+St%2C+Hermanus%2C+7200">37 Raed Na Gael Street, Hermanus Heights</a></li><li><a href="https://www.facebook.com/heightsvilla/">Facebook</a></li></ul></div>
+  <footer>Dawn, dusk and night scenes are made from daytime photos of the view and the house.</footer>
+</section>
+</main>
+<script>
+{
+// ---- Rates: edit here when prices change ----
+const RATES={upper:{low:1150,high:1300,sleeps:4,name:'Upper level'},lower:{low:1100,high:1200,sleeps:6,name:'Lower level'},whole:{low:2000,high:2500,sleeps:10,name:'Whole house'}};
+const DISCOUNT=.15; // direct bookings, nights from 1 June to 30 August
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rand=n=>'R'+String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
+
+// one day over the bay
+const day=$('.day'),sky=$$('.view img'),txt=$$('.t'),hrs=$$('.hours button'),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const span=()=>day.offsetHeight-innerHeight;
+let tick=0;
+const paint=()=>{tick=0;
+  const x=clamp((scrollY-day.offsetTop)/span())*3.6; // scenes sit at 0, 1.1, 2.2, 3.3
+  sky.forEach((im,i)=>{if(i)im.style.opacity=clamp((x-(i*1.1-.65))/.65)});
+  txt.forEach((t,i)=>{const d=x-i*1.1,o=clamp(1-(Math.abs(d)-.28)/.24),v=(i===3&&d>0)||(i===0&&d<0)?1:o;t.style.opacity=v;t.style.visibility=v>0?'visible':'hidden';t.style.transform=still.matches?'':`translateY(${clamp(-d,-.5,.5)*70}px)`});
+  const now=clamp(Math.round(x/1.1),0,3);
+  hrs.forEach((h,i)=>{h.style.setProperty('--p',clamp((x-i*1.1+.55)/1.1));h.classList.toggle('on',i===now)});
+};
+const ask1=()=>{tick=tick||requestAnimationFrame(paint)};
+addEventListener('scroll',ask1,{passive:true});addEventListener('resize',ask1);paint();
+hrs.forEach((h,i)=>h.addEventListener('click',()=>scrollTo({top:day.offsetTop+span()*i*1.1/3.6})));
+
+// lights and price
+const inp=$('#in'),out=$('#out'),boxes=$$('.sw input');
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const date=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const quote=(f,a,b)=>{let n=0,full=0,off=0;for(let d=a;d<b;d=plus(d,1)){const m=d.getMonth()+1,r=RATES[f][m>=5&&m<=8?'low':'high'];n++;full+=r;if(m>=6&&m<=8&&!(m===8&&d.getDate()===31))off+=r*DISCOUNT}return{n,full,off}};
+const show=()=>{
+  const on=boxes.filter(b=>b.checked).map(b=>b.value);
+  $$('.lit').forEach(l=>l.classList.toggle('on',on.includes(l.dataset.l)));
+  const c=$('#cost'),mail=$('#ask'),base='mailto:berghof@netactive.co.za';
+  if(!on.length){c.innerHTML='<b>Nobody home</b><span>Switch on a floor to see its price.</span>';mail.href=base;return}
+  const f=on.length===2?'whole':on[0],r=RATES[f];
+  if(!inp.value||!out.value){c.innerHTML=`<b>From ${rand(r.low)}</b><span>a night, sleeps ${r.sleeps}</span>`;mail.href=base;return}
+  const q=quote(f,date(inp.value),date(out.value));
+  c.innerHTML=`<b>${rand(q.full-q.off)}</b><span>${q.n} night${q.n>1?'s':''}, ${r.name.toLowerCase()}, sleeps ${r.sleeps}</span>${q.off?`<em>Includes ${rand(q.off)} off for booking direct</em>`:''}`;
+  mail.href=`${base}?subject=${encodeURIComponent(`${r.name}, ${inp.value} to ${out.value}`)}&body=${encodeURIComponent(`Hi Gill,\n\nIs the ${r.name.toLowerCase()} free from ${inp.value} to ${out.value}? Your website estimates ${rand(q.full-q.off)}.\n\nThanks`)}`;
+};
+const fix=()=>{if(inp.value){const m=iso(plus(date(inp.value),1));out.min=m;if(out.value&&out.value<m)out.value=m}show()};
+const today=new Date();inp.min=iso(today);inp.value=iso(plus(today,30));out.value=iso(plus(today,33));
+$('#key').addEventListener('change',fix);$('#key').addEventListener('submit',e=>e.preventDefault());
+$$('.hot polygon').forEach(p=>p.addEventListener('click',()=>{const b=boxes.find(b=>b.value===p.dataset.f);b.checked=!b.checked;show()}));
+fix();
+
+// photo strips
+$$('.arr button').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById(b.dataset.s);s.scrollBy({left:b.dataset.d*(s.querySelector('figure.n').offsetWidth+14),behavior:still.matches?'auto':'smooth'})}));
+
+// whale months
+const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+$('#months').innerHTML=M.map((m,i)=>`<button type="button" data-m="${i}" aria-label="${m}" ${i>4?'class="w"':''}>${m.slice(0,3)}</button>`).join('');
+const month=i=>{
+  $$('#months button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const w=i>4,low=i>3&&i<8,off=i>4&&i<8;$('#whales').classList.toggle('up',w);
+  const line=(i===11?'Whales until early December':i===5?'Whales from early June':w?`Whales in ${M[i]}`:`No whales in ${M[i]}`)+(off?', our lowest rates, and 15% off':low?', but our low rates start':', high season rates');
+  $('#say').innerHTML=`<h3>${line}</h3>`+Object.values(RATES).map(r=>{const p=r[low?'low':'high'];return`<div><b>${rand(off?p*(1-DISCOUNT):p)}</b>${r.name}${off?`, <s>${rand(p)}</s>`:''}</div>`}).join('');
+};
+$('#months').addEventListener('click',e=>{const b=e.target.closest('button');if(b)month(+b.dataset.m)});
+month(6);
+const menu=$('.menu');document.addEventListener('click',e=>{if(menu.open&&(!menu.contains(e.target)||e.target.closest('.menu a')))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
+}
+</script>
+<!-- design switch: delete this block once a version is chosen. Add ?solo to the address to hide it. -->
+<div id="ab" role="navigation" aria-label="Compare designs"><style>#ab{position:fixed;right:5px;top:50%;translate:0 -50%;z-index:30;display:flex;flex-direction:column;gap:2px;padding:2px;border-radius:99px;background:#fff;box-shadow:0 4px 20px #0006;font:600 15px system-ui,sans-serif}#ab a{display:grid;place-items:center;width:44px;height:44px;border-radius:99px;color:#16202e;text-decoration:none}#ab [aria-current]{background:#16202e;color:#fff}@media(max-width:900px){#ab{right:auto;left:16px;top:auto;bottom:16px;translate:none;flex-direction:row}}@media(max-width:900px){.hours{bottom:74px}}</style><a href="../">A</a><a href="./" aria-current="page">B</a></div>
+<script>if(location.search==='?solo')document.getElementById('ab').remove()</script>
+</body>
+</html>
